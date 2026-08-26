@@ -99,6 +99,7 @@ b {
 b:hover {
     color: #ffffff;
 }
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -191,10 +192,22 @@ footer address {
     margin: 5px 0;
 }
 
-footer address {
-    display: block;
-    padding: 0;
-    max-width: none;
+footer address{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.contato-whatsapp{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contato-whatsapp img{
+    width: 30px;
+    height: 30px;
 }
 
 address {
@@ -205,14 +218,6 @@ address {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-}
-
-address {
-    transition: color .2s;
-}
-
-address:hover {
-    color: #ff6b35;
 }
 
 #email {
