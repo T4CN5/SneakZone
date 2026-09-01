@@ -125,7 +125,7 @@ th {
 
 #cadastro form {
     background-color: #ffffff;
-    border: 1x solid #e3e8ef;
+    border: 1px solid #e3e8ef;
     border-radius: 12px;
     padding: 20px;
 }
@@ -158,11 +158,11 @@ input[type="checkbox"] {
 }
 
 #produtos article {
-    position: relative; 
+    position: relative;
     flex: 1 1 260px;
     border-radius: 14px;
     box-shadow: 0 2px 10px rgba(13, 27, 42, 0.6);
-    transition: box-shadow.2s, transform .2s;
+    transition: box-shadow .2s, transform .2s;
     background-color: #ffffff;
     border: 1px solid #e3e8ef;
     padding: 16px;
@@ -261,3 +261,68 @@ address {
 
 .badge.lancamento {
     background-color: var(--laranja-marca);
+
+}
+
+fieldset {
+    border: 2px solid var(--laranja-marca);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 20px 0;
+    background-color: #ffffff;
+}
+
+legend {
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+fieldset div {
+    margin: 12px 0;
+}
+
+fieldset label {
+    display: inline;
+    margin-left: 8px;
+    margin-bottom: 0;
+}
+
+fieldset input[type="radio"],
+fieldset input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+
+
+.aceite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aceite label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.aceite input[type="checkbox"] {
+    width: auto;
+}
+
+.tipo-tenis {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.tipo-tenis div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.tipo-tenis label {
+    margin-right: 10px;
+}

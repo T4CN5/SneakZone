@@ -44,7 +44,7 @@
                     <h3> AeroRun Laranja </h3>
                     <p> Leveza para bater seu recorde.</p>
                     <p><del>R$ 399,90</del>R$ 349,90</p>
-                    <span class="badge.porcent"> -15% </span>
+                    <span class="badge porcent"> -15% </span>
                     <button type="button" onclick="Comprar('AeroRun', 349,90)">comprar</button>
 
                 </article>
@@ -244,45 +244,74 @@
                                         <label for="cor">Cor preferida</label>
                                         <input type="color" id="cor" name="cor" value="#ff6b35">
                                     </div>
-                                    <div>
-                                        <span>Estilo favorito</span>
+                                    <fieldset>
+                                        <legend>Estilo Favorito</legend>
+
                                         <div>
-                                            <input type="radio" name="estilo" id="estiloEsportivo" value="Esportivo"
-                                                checked>
                                             <label for="estiloEsportivo">Esportivo</label>
+                                            <input type="radio" id="estiloEsportivo" name="estilo" value="Esportivo"
+                                                checked>
                                         </div>
+
                                         <div>
-                                            <input type="radio" name="estilo" id="estiloCasual" value="Casual">
                                             <label for="estiloCasual">Casual</label>
+                                            <input type="radio" id="estiloCasual" name="estilo" value="Casual">
                                         </div>
+
                                         <div>
-                                            <input type="radio" name="estilo" id="estiloBasquete" value="Basquete">
                                             <label for="estiloBasquete">Basquete</label>
+                                            <input type="radio" id="estiloBasquete" name="estilo" value="Basquete">
                                         </div>
-                                    </div>
-                                    <div>
-                                        <label for="mensagem">Alguma observação?</label>
-                                        <textarea id="mensagem" name="mensagem" rows="3"
-                                            placeholder="Conte o que você procura..."></textarea>
-                                    </div>
-                                    <div>
-                                        <div>
-                                            <input type="checkbox" id="termos" required>
-                                            <label for="termos">Li e aceito os termos e a política de privacidade
-                                                (LGPD).</label>
-                                            <div>Você precisa aceitar os termos para se cadastrar.</div>
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Tipos de tênis de interesse</legend>
+                                        <div class="tipo-tenis">
+                                            <div>
+                                                <label for="corrida">Corrida</label>
+                                                <input type="checkbox" id="corrida" name="tipo" value="corrida">
+                                            </div>
+
+                                            <div>
+                                                <label for="casual">Casual</label>
+                                                <input type="checkbox" id="casual" name="tipo" value="casual">
+                                            </div>
+
+                                            <div>
+                                                <label for="basquete">Basquete</label>
+                                                <input type="checkbox" id="basquete" name="tipo" value="basquete">
+                                            </div>
+
+                                            <div>
+                                                <label for="trilha">Trilha</label>
+                                                <input type="checkbox" id="trilha" name="tipo" value="trilha">
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <button type="button" onclick="cadastrar()"><i></i>Cadastrar</button>
-                                        <button type="reset">Limpar</button>
+                                    </fieldset>
+                                </div>
+                                <div>
+                                    <label for="mensagem">Alguma observação?</label>
+                                    <textarea id="mensagem" name="mensagem" rows="3"
+                                        placeholder="Conte o que você procura..."></textarea>
+                                </div>
+                                <div>
+                                    <div class="aceite">
+                                        <input type="checkbox" id="termos" required>
+                                        <label for="termos">
+                                            Li e aceito os termos e a política de privacidade (LGPD).
+                                        </label>
                                     </div>
                                 </div>
-                            </form>
-
+                                <div>
+                                    <button type="button" onclick="cadastrar()"><i></i>Cadastrar</button>
+                                    <button type="reset">Limpar</button>
+                                </div>
                         </div>
+                        </form>
+
                     </div>
                 </div>
+            </div>
             </div>
         </section>
 

@@ -60,3 +60,45 @@ function calcularFrete() {
     console.log(regiao)
     console.log(frete)
 }
+
+function cadastrar() {
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const telefone = document.getElementById("telefone").value;
+    const idade = document.getElementById("idade").value;
+    const numeracao = document.getElementById("numeracao").value;
+    const cor = document.getElementById("cor").value;
+    const observacao = document.getElementById("mensagem").value;
+
+    const estilo = document.querySelector(
+        'input[name="estilo"]:checked'
+    ).value;
+
+    const interessesSelecionados = document.querySelectorAll(
+        'input[name="tipo"]:checked'
+    );
+
+    let interesses = [];
+
+    interessesSelecionados.forEach(function (item) {
+        interesses.push(item.value);
+    });
+
+    const termos = document.getElementById("termos").checked
+        ? "Aceitos"
+        : "Não aceitos";
+
+    alert(
+        "Cadastro realizado com sucesso!\n\n" +
+        "Nome: " + nome + "\n" +
+        "E-mail: " + email + "\n" +
+        "Telefone: " + telefone + "\n" +
+        "Idade: " + idade + "\n" +
+        "Numeração: " + numeracao + "\n" +
+        "Cor preferida: " + cor + "\n" +
+        "Estilo: " + estilo + "\n" +
+        "Interesses: " + interesses.join(", ") + "\n" +
+        "Observação: " + observacao + "\n" +
+        "Termos: " + termos
+    );
+}
