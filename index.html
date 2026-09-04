@@ -12,42 +12,99 @@
 </head>
 
 <body>
-    <header>
-        <h1> Sneak <span>Zone</span> </h1>
 
-        <nav>
-            <ul>
-                <li><a href="#produtos">Produtos</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#cadastro">Cadastro</a></li>
-                <li><a href="#tamanhos">Tamanhos</a></li>
-                <li><a href="#precos">Preços e Prazos</a></li>
-                <li><a href="#contato">Contato</a></li>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
 
-            </ul>
-        </nav>
-    </header>
+            <a class="navbar-brand" href="#">
+                SneakZone
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produtos">
+                            Produtos
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tamanho">
+                            Tamanhos
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#precos">
+                            Fretes
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cadastro">
+                            Cadastro
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">
+                            Contato
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
     <main>
         <aside class="top-bar">
-            <b>⚡ Frete Grátis nas compras acima de R$ 299,00</b>
+            <div class="alert alert-danger d-flex align-items-center" role="alert">
+
+                <div>
+                    ⚡ Frete Grátis nas compras acima de R$ 299,00
+                </div>
+            </div>
         </aside>
         <section id="destaque" class="container">
             <h2> A Loja de Tênis dos corredores </h2>
             <p> Leveza,conforto e estilo pra bater o seu recorde. </p>
         </section>
+
         <section id="produtos" class="container">
             <h2> Nossos Tênis </h2>
             <div class="row g-4">
                 <article class="col-12 col-md-4">
+                    <div class="card border-danger shadow-lg rounded-4 h-100">
+                        <div class="card-body text-center">
+                            <span class="badge bg-danger mb-2">Mais Vendido</span>
 
-                    <!-- <span class="badge">Oferta</span> -->
-                    <span class="badge porcent"> -15% </span>
-                    <img src="img/Perf_AeroRun.jpeg" alt="Tenis de Corrida laranja">
-                    <h3> AeroRun Laranja </h3>
-                    <p> Leveza para bater seu recorde.</p>
-                    <p><del>R$ 399,90</del>R$ 349,90</p>
-                    <button class="btn btn-outline-danger" type="button" onclick="Comprar('AeroRun', 349,90)">comprar</button>
+                            <img src="img/Perf_AeroRun.jpeg" alt="Tenis de Corrida laranja">
 
+                            <h3>AeroRun Laranja</h3>
+                            <p>Leveza para bater seu recorde.</p>
+
+                            <p>
+                                <del>R$ 399,90</del><br>
+                                <strong class="text-danger">R$ 349,90</strong>
+                            </p>
+
+                            <button class="btn btn-danger">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
                 </article>
                 <article class="col-12 col-md-4">
 
@@ -57,7 +114,8 @@
                     <h3> UrbanStep Azul </h3>
                     <p> O casual do dia a dia.</p>
                     <p> R$ 279,90 </p>
-                    <button class="btn btn-outline-danger" type="button" onclick="Comprar('UrbanStep', 279,90)">comprar</button>
+                    <button class="btn btn-outline-danger" type="button"
+                        onclick="Comprar('UrbanStep', 279,90)">comprar</button>
 
                 </article>
                 <article class="col-12 col-md-4">
@@ -66,14 +124,18 @@
                     <h3> TrailMax Verde </h3>
                     <p> Aderencia para quadras.</p>
                     <p> R$ 429,90 </p>
-                    <button class="btn btn-outline-danger" type="button" onclick="comprar('trailMax', 429,90)">comprar</button>
+                    <button class="btn btn-outline-danger" type="button"
+                        onclick="comprar('trailMax', 429,90)">comprar</button>
 
                 </article>
                 <div>
         </section>
+
         <section id="frete" class="container">
             <h2>Calculadra de Frete</h2>
-            <p>Informe o valor da compra e sua região</p>
+            <div class="alert alert-info mt-3" role="alert">
+                Informe os dados para calcular o frete.
+            </div>
             <input type="number" id="valorCompra" placeholder="Valor da compra">
 
             <select id="regiao">
@@ -86,6 +148,9 @@
             <button class="btn btn-secondary" type="button" onclick="calcularFrete()">
                 Calcular frete
             </button>
+            <div class="alert">
+
+            </div>
 
             <p id="resultado"></p>
         </section>
@@ -203,138 +268,144 @@
                             <div id="mensagemSucesso" role="alert"></div>
                             <form id="formCadastro" novalidate>
                                 <div class="row g-3">
-                                    <div class="campo col-12 col-md-6">
-                                        <label for="nome">Nome completo</label>
-                                        <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Paula Souza"
-                                            required>
-                                        <div>Por favor, informe seu nome completo.</div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label">Nome completo</label>
+                                        <input type="text" class="form-control">
                                     </div>
-                                    <div class="campo col-12 col-md-6">
-                                        <label for="email">E-mail</label>
-                                        <input type="email" id="email" name="email" placeholder="voce@email.com"
-                                            required>
-                                        <div>Por favor, informe um e-mail válido.</div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label">E-mail</label>
+                                        <input type="email" class="form-control">
                                     </div>
-                                    <div class="campo col-12 col-md-6">
-                                        <label for="telefone">Telefone (com DDD)</label>
-                                        <input type="tel" id="telefone" name="telefone" placeholder="(21) 90000-0000"
-                                            pattern="\(\d{2}\)\s?\d{4,5}-\d{4}" title="Use o formato (21) 90000-0000"
-                                            required>
-                                        <div>Use o formato (21) 90000-0000.</div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label">Telefone</label>
+                                        <input type="tel" class="form-control">
                                     </div>
-                                    <div class="campo col-12 col-md-6">
-                                        <label for="idade">Idade</label>
-                                        <input type="number" id="idade" name="idade" min="0" max="120"
-                                            placeholder="Ex.: 25" required>
-                                        <div>Por favor, informe uma idade válida.</div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label">Idade</label>
+                                        <input type="number" class="form-control">
                                     </div>
-                                    <div class="campo col-12 col-md-6">
-                                        <label for="numeracao">Numeração</label>
-                                        <select id="numeracao" name="numeracao" required>
-                                            <option value="" selected disabled>Escolha...</option>
-                                            <option>36</option>
-                                            <option>37</option>
-                                            <option>38</option>
-                                            <option>39</option>
-                                            <option>40</option>
-                                            <option>41</option>
-                                            <option>42</option>
-                                            <option>43</option>
-                                            <option>44</option>
-                                        </select>
-                                        <div>Selecione uma numeração.</div>
+                                </div>
+                                <div class="campo col-12 col-md-6">
+                                    <label for="numeracao">Numeração</label>
+                                    <select id="numeracao" name="numeracao" required>
+                                        <option value="" selected disabled>Escolha...</option>
+                                        <option>36</option>
+                                        <option>37</option>
+                                        <option>38</option>
+                                        <option>39</option>
+                                        <option>40</option>
+                                        <option>41</option>
+                                        <option>42</option>
+                                        <option>43</option>
+                                        <option>44</option>
+                                    </select>
+                                    <div>Selecione uma numeração.</div>
+                                </div>
+                                <div class="campo col-12 col-md-6">
+                                    <label for="cor">Cor preferida</label>
+                                    <input type="color" id="cor" name="cor" value="#ff6b35">
+                                </div>
+                                <fieldset>
+                                    <legend>Estilo Favorito</legend>
+
+                                    <div>
+                                        <label for="estiloEsportivo">Esportivo</label>
+                                        <input type="radio" id="estiloEsportivo" name="estilo" value="Esportivo"
+                                            checked>
                                     </div>
-                                    <div class="campo col-12 col-md-6">
-                                        <label for="cor">Cor preferida</label>
-                                        <input type="color" id="cor" name="cor" value="#ff6b35">
+
+                                    <div>
+                                        <label for="estiloCasual">Casual</label>
+                                        <input type="radio" id="estiloCasual" name="estilo" value="Casual">
                                     </div>
-                                    <fieldset>
-                                        <legend>Estilo Favorito</legend>
+
+                                    <div>
+                                        <label for="estiloBasquete">Basquete</label>
+                                        <input type="radio" id="estiloBasquete" name="estilo" value="Basquete">
+                                    </div>
+                                </fieldset>
+
+                                <fieldset>
+                                    <legend>Tipos de tênis de interesse</legend>
+                                    <div class="tipo-tenis">
+                                        <div>
+                                            <label for="corrida">Corrida</label>
+                                            <input type="checkbox" id="corrida" name="tipo" value="corrida">
+                                        </div>
 
                                         <div>
-                                            <label for="estiloEsportivo">Esportivo</label>
-                                            <input type="radio" id="estiloEsportivo" name="estilo" value="Esportivo"
-                                                checked>
+                                            <label for="casual">Casual</label>
+                                            <input type="checkbox" id="casual" name="tipo" value="casual">
                                         </div>
 
                                         <div>
-                                            <label for="estiloCasual">Casual</label>
-                                            <input type="radio" id="estiloCasual" name="estilo" value="Casual">
+                                            <label for="basquete">Basquete</label>
+                                            <input type="checkbox" id="basquete" name="tipo" value="basquete">
                                         </div>
 
                                         <div>
-                                            <label for="estiloBasquete">Basquete</label>
-                                            <input type="radio" id="estiloBasquete" name="estilo" value="Basquete">
+                                            <label for="trilha">Trilha</label>
+                                            <input type="checkbox" id="trilha" name="tipo" value="trilha">
                                         </div>
-                                    </fieldset>
-
-                                    <fieldset>
-                                        <legend>Tipos de tênis de interesse</legend>
-                                        <div class="tipo-tenis">
-                                            <div>
-                                                <label for="corrida">Corrida</label>
-                                                <input type="checkbox" id="corrida" name="tipo" value="corrida">
-                                            </div>
-
-                                            <div>
-                                                <label for="casual">Casual</label>
-                                                <input type="checkbox" id="casual" name="tipo" value="casual">
-                                            </div>
-
-                                            <div>
-                                                <label for="basquete">Basquete</label>
-                                                <input type="checkbox" id="basquete" name="tipo" value="basquete">
-                                            </div>
-
-                                            <div>
-                                                <label for="trilha">Trilha</label>
-                                                <input type="checkbox" id="trilha" name="tipo" value="trilha">
-                                            </div>
-                                        </div>
-                                    </fieldset>
-                                </div>
-                                <div>
-                                    <label for="mensagem">Alguma observação?</label>
-                                    <textarea id="mensagem" name="mensagem" rows="3"
-                                        placeholder="Conte o que você procura..."></textarea>
-                                </div>
-                                <div>
-                                    <div class="aceite">
-                                        <input type="checkbox" id="termos" required>
-                                        <label for="termos">
-                                            Li e aceito os termos e a política de privacidade (LGPD).
-                                        </label>
                                     </div>
-                                </div>
-                                <div>
-                                    <button class="btn btn-outline-success" type="button" onclick="cadastrar()"><i></i>Cadastrar</button>
-                                    <button class="btn btn-danger" type="reset">Limpar</button>
-                                </div>
+                                </fieldset>
                         </div>
-                        </form>
-
+                        <div>
+                            <label for="mensagem">Alguma observação?</label>
+                            <textarea id="mensagem" name="mensagem" rows="3"
+                                placeholder="Conte o que você procura..."></textarea>
+                        </div>
+                        <div>
+                            <div class="aceite">
+                                <input type="checkbox" id="termos" required>
+                                <label for="termos">
+                                    Li e aceito os termos e a política de privacidade (LGPD).
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline-success" type="button"
+                                onclick="cadastrar()"><i></i>Cadastrar</button>
+                            <button class="btn btn-danger" type="reset">Limpar</button>
+                        </div>
                     </div>
+                    </form>
+
                 </div>
+            </div>
             </div>
             </div>
         </section>
 
     </main>
-    <footer id="contato">
-        <p>&copy; 2026 SneakZone</p>
-        <address>
-            <span id="email">contato@sneakzone.com.br</span>
+    <footer id="contato" class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
 
-            <div class="contato-whatsapp">
-                <img src="img/whatsapp-logo.jpeg" alt="">
-                <span id="whatsapp">WhatsApp (21) 90000-0000</span>
-            </div>
-        </address>
+            <h5>SneakZone</h5>
 
+            <p class="mb-1">
+                contato@sneakzone.com.br
+            </p>
+
+            <p class="mb-0">
+                WhatsApp: (21) 90000-0000
+            </p>
+
+            <hr>
+
+            <p class="small">
+                &copy; 2026 SneakZone - Todos os direitos reservados.
+            </p>
+
+        </div>
     </footer>
 
     <script src="js/script.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
